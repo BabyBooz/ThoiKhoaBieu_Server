@@ -10,6 +10,7 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @AllArgsConstructor
 public class TeacherRequest {
+    private Integer id;
     private String code;
     private String name;
     private String email;

@@ -41,7 +41,6 @@ public class Student {
     @Column(name = "phone", length = 20)
     private String phone;
 
-
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 

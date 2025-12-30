@@ -9,6 +9,7 @@ import java.time.LocalTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PeriodTimeRequest {
+    private Integer id;
     private Byte periodNumber;
     private LocalTime startTime;
     private LocalTime endTime;

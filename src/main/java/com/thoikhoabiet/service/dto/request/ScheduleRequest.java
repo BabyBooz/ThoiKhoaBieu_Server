@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Builder
 @Data
 public class ScheduleRequest {
-
+    private Integer id;
     private Integer room;
     private Integer periodTimeId;
     private Byte dayOfWeek;

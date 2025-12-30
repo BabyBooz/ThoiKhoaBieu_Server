@@ -20,7 +20,7 @@ public class Schedule {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "class_id", nullable = false)
-    private ClassEntity classEntity;
+    private SemesterClassTeacher semesterClassTeacher;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "subject_id", nullable = false)
@@ -41,8 +41,9 @@ public class Schedule {
     @JoinColumn(name = "period_times_id", nullable = false)
     private PeriodTime periodTime;
 
-    @Column(name = "room", nullable = false)
-    private Integer room;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "room_id", nullable = false)
+    private Room room;
 
 
     @Column(name = "created_at", updatable = false)

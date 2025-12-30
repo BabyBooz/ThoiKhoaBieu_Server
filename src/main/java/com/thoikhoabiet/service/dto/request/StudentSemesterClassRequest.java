@@ -6,8 +6,8 @@ import lombok.*;
 @Data
 
 public class StudentSemesterClassRequest {
-private Integer semesterId;
-    private Integer classId;
+    private Integer id;
+    private Integer semesterClassTeacherId;
     private Integer studentId;
 }
 

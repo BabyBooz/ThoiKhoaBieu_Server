@@ -1,6 +1,7 @@
 package com.thoikhoabiet.domain;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
 import lombok.*;
 
 @Entity
@@ -21,11 +22,10 @@ public class StudentSemesterClass {
     private Student student;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id", nullable = false)
-    private ClassEntity classEntity;
+    @JoinColumn(name = "semester_class_teacher_id", nullable = false)
+    private ClassEntity semesterClassTeacher;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "semester_id", nullable = false)
-    private Semester semester;
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
 }
 

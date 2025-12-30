@@ -5,9 +5,10 @@ import lombok.*;
 @Builder
 @Data
 public class GradeLevelRequest {
-    private Integer ord;
-    private String code;
+    private Byte Id;
     private String name;
+    private String code;
+    private Integer ord;
 }
 
 

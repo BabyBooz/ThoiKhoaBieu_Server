@@ -8,14 +8,12 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ClassResponse {
+public class    ClassResponse {
     private Integer id;
     private String name;
     private String code;
     private Byte gradeLevelId;
     private String gradeLevelName;
-    private Integer teacherId;
-    private String teacherName;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

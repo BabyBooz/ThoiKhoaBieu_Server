@@ -1,5 +1,6 @@
 package com.thoikhoabiet.service.dto.request;
 
+import java.time.LocalDateTime;
 import lombok.*;
 
 @Data
@@ -10,6 +11,7 @@ public class ClassRequest {
     private String name;
     private String code;
     private Byte gradeLevelId;
-    private Integer teacherId;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
 

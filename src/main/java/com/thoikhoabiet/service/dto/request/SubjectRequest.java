@@ -7,6 +7,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SubjectRequest {
+    private Integer id;
     private String code;
     private String name;
     private String description;

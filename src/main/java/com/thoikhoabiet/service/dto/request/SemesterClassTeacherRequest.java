@@ -1,18 +1,17 @@
 package com.thoikhoabiet.service.dto.request;
-import lombok.NoArgsConstructor;
-import lombok.Data;
-import lombok.Builder;
+
 import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 @Data
-public class SemesterClassRequest {
+public class SemesterClassTeacherRequest {
+    private Integer id;
+    private Integer teacherId;
     private Integer classId;
     private Integer semesterId;
 }
-
-
-
-
-
