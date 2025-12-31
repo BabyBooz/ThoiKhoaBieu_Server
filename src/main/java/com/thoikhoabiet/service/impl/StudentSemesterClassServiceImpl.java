@@ -34,20 +34,11 @@ public class StudentSemesterClassServiceImpl implements StudentSemesterClassServ
 
     @Override
     public StudentSemesterClassResponse create(StudentSemesterClassRequest request) {
-        Student student = studentRepository.findById(request.getStudentId())
-                .orElseThrow(() -> new AppException(EnumCode.STUDENT_NOT_FOUND));
 
-        ClassEntity classEntity = classRepository.findById(request.getClassId())
-                .orElseThrow(() -> new AppException(EnumCode.CLASS_NOT_FOUND));
-
-        Semester semester = semesterRepository.findById(request.getSemesterId())
-                .orElseThrow(() -> new AppException(EnumCode.SEMESTER_NOT_FOUND));
-
-        if (studentSemesterClassRepository.existsByStudentIdAndSemesterId(request.getStudentId(), request.getSemesterId())) {
+        if (studentSemesterClassRepository.existsByStudentIdAndSemesterClassTeacherId(request.getStudentId(), request.getSemesterClassTeacherId())) {
             throw new AppException(EnumCode.STUDENT_SEMESTER_CLASS_EXISTS);
         }
-
-        StudentSemesterClass studentSemesterClass = studentSemesterClassMapper.toEntity(student, classEntity, semester);
+        StudentSemesterClass studentSemesterClass = studentSemesterClassMapper.toEntity(request);
         studentSemesterClass = studentSemesterClassRepository.save(studentSemesterClass);
         return studentSemesterClassMapper.toResponse(studentSemesterClass);
     }

@@ -25,7 +25,6 @@ import java.util.stream.Collectors;
 public class ClassServiceImpl implements ClassService {
 
     private final ClassRepository classRepository;
-    private final TeacherRepository teacherRepository;
     private final GradeLevelRepository gradeLevelRepository;
     private final ClassMapper classMapper;
 
@@ -34,19 +33,12 @@ public class ClassServiceImpl implements ClassService {
         GradeLevel gradeLevel = gradeLevelRepository.findById(request.getGradeLevelId())
                 .orElseThrow(() -> new AppException(EnumCode.GRADE_LEVEL_NOT_FOUND));
 
-        Teacher teacher = null;
-        if (request.getTeacherId() != null) {
-            teacher = teacherRepository.findById(request.getTeacherId())
-                    .orElseThrow(() -> new AppException(EnumCode.TEACHER_NOT_FOUND));
-        }
-
         if (classRepository.existsByCode(request.getCode())) {
             throw new AppException(EnumCode.CLASS_EXISTS);
         }
-
-        ClassEntity classEntity = classMapper.toEntity(request, teacher, gradeLevel);
-        classEntity = classRepository.save(classEntity);
-        return classMapper.toResponse(classEntity);
+        ClassEntity classEntity = classMapper.toEntity(request);
+        ClassEntity res = classRepository.save(classEntity);
+        return classMapper.toResponse(res);
     }
 
     @Override
@@ -57,19 +49,12 @@ public class ClassServiceImpl implements ClassService {
         GradeLevel gradeLevel = gradeLevelRepository.findById(request.getGradeLevelId())
                 .orElseThrow(() -> new AppException(EnumCode.GRADE_LEVEL_NOT_FOUND));
 
-        Teacher teacher = null;
-        if (request.getTeacherId() != null) {
-            teacher = teacherRepository.findById(request.getTeacherId())
-                    .orElseThrow(() -> new AppException(EnumCode.TEACHER_NOT_FOUND));
-        }
-
         if (!classEntity.getCode().equals(request.getCode())) {
             if (classRepository.existsByCode(request.getCode())) {
                 throw new AppException(EnumCode.CLASS_EXISTS);
             }
         }
 
-        classMapper.updateEntity(classEntity, request, teacher, gradeLevel);
         classEntity = classRepository.save(classEntity);
         return classMapper.toResponse(classEntity);
     }
@@ -98,13 +83,6 @@ public class ClassServiceImpl implements ClassService {
                 .collect(Collectors.toList());
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<ClassResponse> getByTeacherId(Integer teacherId) {
-        return classRepository.findByTeacherId(teacherId).stream()
-                .map(classMapper::toResponse)
-                .collect(Collectors.toList());
-    }
 
     @Override
     @Transactional(readOnly = true)

@@ -47,8 +47,6 @@ public class YearServiceImpl implements YearService {
         if (!year.getName().equals(request.getName()) && yearRepository.existsByName(request.getName())) {
             throw new AppException(EnumCode.YEAR_NAME_EXISTS);
         }
-
-        yearMapper.updateEntity(year, request);
         year = yearRepository.save(year);
         return yearMapper.toResponse(year);
     }

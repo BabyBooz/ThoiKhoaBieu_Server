@@ -41,7 +41,7 @@ public class TeacherSubjectServiceImpl implements TeacherSubjectService {
             throw new AppException(EnumCode.TEACHER_SUBJECT_EXISTS);
         }
 
-        TeacherSubject teacherSubject = teacherSubjectMapper.toEntity(teacher, subject);
+        TeacherSubject teacherSubject = teacherSubjectMapper.toEntity(request);
         teacherSubject = teacherSubjectRepository.save(teacherSubject);
         return teacherSubjectMapper.toResponse(teacherSubject);
     }

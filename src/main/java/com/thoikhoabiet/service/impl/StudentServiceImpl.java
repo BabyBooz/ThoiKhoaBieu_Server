@@ -34,9 +34,6 @@ public class StudentServiceImpl implements StudentService {
         if (request.getEmail() != null && studentRepository.existsByEmail(request.getEmail())) {
             throw new AppException(EnumCode.STUDENT_EMAIL_EXISTS);
         }
-
-        ClassEntity classEntity = null;
-
         Student student = studentMapper.toEntity(request);
         student = studentRepository.save(student);
         return studentMapper.toResponse(student);
@@ -55,9 +52,6 @@ public class StudentServiceImpl implements StudentService {
             throw new AppException(EnumCode.STUDENT_EMAIL_EXISTS);
         }
 
-        ClassEntity classEntity = null;
-
-        studentMapper.updateEntity(student, request, classEntity);
         student = studentRepository.save(student);
         return studentMapper.toResponse(student);
     }

@@ -11,7 +11,6 @@ public interface ClassService {
     void delete(Integer id);
     ClassResponse getById(Integer id);
     List<ClassResponse> getAll();
-    List<ClassResponse> getByTeacherId(Integer teacherId);
     List<ClassResponse> getByGradeLevelId(Byte gradeLevelId);
 }
 

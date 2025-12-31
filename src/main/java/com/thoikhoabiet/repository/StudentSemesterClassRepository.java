@@ -14,7 +14,7 @@ public interface StudentSemesterClassRepository extends JpaRepository<StudentSem
     List<StudentSemesterClass> findBySemesterId(Integer semesterId);
     List<StudentSemesterClass> findByClassEntityIdAndSemesterId(Integer classId, Integer semesterId);
     Optional<StudentSemesterClass> findByStudentIdAndSemesterId(Integer studentId, Integer semesterId);
-    boolean existsByStudentIdAndSemesterId(Integer studentId, Integer semesterId);
+    boolean existsByStudentIdAndSemesterClassTeacherId(Integer studentId, Integer semesterClassTeacherId);
     void deleteByStudentIdAndSemesterId(Integer studentId, Integer semesterId);
 }
 

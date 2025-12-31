@@ -1,32 +1,13 @@
 package com.thoikhoabiet.service.mapper;
 
-import com.thoikhoabiet.domain.Subject;
-import com.thoikhoabiet.domain.Teacher;
 import com.thoikhoabiet.domain.TeacherSubject;
+import com.thoikhoabiet.service.dto.request.TeacherRequest;
+import com.thoikhoabiet.service.dto.request.TeacherSubjectRequest;
 import com.thoikhoabiet.service.dto.response.TeacherSubjectResponse;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
 
-@Component
-public class TeacherSubjectMapper {
-
-    public TeacherSubject toEntity(Teacher teacher, Subject subject) {
-        return TeacherSubject.builder()
-                .teacher(teacher)
-                .subject(subject)
-                .build();
-    }
-
-    public TeacherSubjectResponse toResponse(TeacherSubject entity) {
-        return TeacherSubjectResponse.builder()
-                .id(entity.getId())
-                .teacherId(entity.getTeacher().getId())
-                .teacherName(entity.getTeacher().getName())
-                .teacherCode(entity.getTeacher().getCode())
-                .subjectId(entity.getSubject().getId())
-                .subjectName(entity.getSubject().getName())
-                .subjectCode(entity.getSubject().getCode())
-                .createdAt(entity.getCreatedAt())
-                .build();
-    }
+@Mapper(componentModel = "spring")
+public interface TeacherSubjectMapper {
+  TeacherSubject toEntity(TeacherSubjectRequest request);
+  TeacherSubjectResponse toResponse(TeacherSubject teacherSubject);
 }
-

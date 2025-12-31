@@ -88,8 +88,7 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .orElseThrow(() -> new AppException(EnumCode.PERIOD_TIME_NOT_FOUND));
 
         // Check for class schedule conflict (excluding current schedule)
-        if (!schedule.getClassEntity().getId().equals(request.getClassId()) ||
-            !schedule.getDayOfWeek().equals(request.getDayOfWeek()) ||
+        if (!schedule.getDayOfWeek().equals(request.getDayOfWeek()) ||
             !schedule.getPeriodTime().getId().equals(request.getPeriodTimeId()) ||
             !schedule.getSemester().getId().equals(request.getSemesterId())) {
 

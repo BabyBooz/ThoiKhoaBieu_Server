@@ -44,8 +44,9 @@ public class GradeLevelServiceImpl implements GradeLevelService {
                 throw new AppException(EnumCode.GRADE_LEVEL_EXISTS);
             }
         }
+        gradeLevel.setCode(request.getCode());
+        gradeLevel.setName(request.getName());
 
-        gradeLevelMapper.updateEntity(gradeLevel, request);
         gradeLevel = gradeLevelRepository.save(gradeLevel);
         return gradeLevelMapper.toResponse(gradeLevel);
     }

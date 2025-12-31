@@ -68,17 +68,6 @@ public class ClassController {
                 .build());
     }
 
-
-    @GetMapping("/teacher/{teacherId}")
-    public ResponseEntity<ApiResponse<List<ClassResponse>>> getByTeacherId(@PathVariable Integer teacherId) {
-        List<ClassResponse> response = classService.getByTeacherId(teacherId);
-        return ResponseEntity.ok(ApiResponse.<List<ClassResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(response)
-                .build());
-    }
-
     @GetMapping("/grade-level/{gradeLevelId}")
     public ResponseEntity<ApiResponse<List<ClassResponse>>> getByGradeLevelId(@PathVariable Byte gradeLevelId) {
         List<ClassResponse> response = classService.getByGradeLevelId(gradeLevelId);
