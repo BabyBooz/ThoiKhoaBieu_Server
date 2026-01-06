@@ -69,15 +69,6 @@ public class ScheduleController {
                 .build());
     }
 
-    @GetMapping("/class/{classId}")
-    public ResponseEntity<ApiResponse<List<ScheduleResponse>>> getByClassId(@PathVariable Integer classId) {
-        List<ScheduleResponse> response = scheduleService.getByClassId(classId);
-        return ResponseEntity.ok(ApiResponse.<List<ScheduleResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(response)
-                .build());
-    }
 
     @GetMapping("/teacher/{teacherId}")
     public ResponseEntity<ApiResponse<List<ScheduleResponse>>> getByTeacherId(@PathVariable Integer teacherId) {
@@ -99,16 +90,6 @@ public class ScheduleController {
                 .build());
     }
 
-    @GetMapping("/class/{classId}/semester/{semesterId}")
-    public ResponseEntity<ApiResponse<List<ScheduleResponse>>> getByClassIdAndSemesterId(
-            @PathVariable Integer classId, @PathVariable Integer semesterId) {
-        List<ScheduleResponse> response = scheduleService.getByClassIdAndSemesterId(classId, semesterId);
-        return ResponseEntity.ok(ApiResponse.<List<ScheduleResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(response)
-                .build());
-    }
 
     @GetMapping("/teacher/{teacherId}/semester/{semesterId}")
     public ResponseEntity<ApiResponse<List<ScheduleResponse>>> getByTeacherIdAndSemesterId(

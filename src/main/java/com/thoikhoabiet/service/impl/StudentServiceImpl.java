@@ -43,13 +43,14 @@ public class StudentServiceImpl implements StudentService {
     public StudentResponse update(Integer id, StudentRequest request) {
         Student student = studentRepository.findById(id)
                 .orElseThrow(() -> new AppException(EnumCode.STUDENT_NOT_FOUND));
-
-        if (!student.getCode().equals(request.getCode()) && studentRepository.existsByCode(request.getCode())) {
-            throw new AppException(EnumCode.STUDENT_CODE_EXISTS);
+        if(request.getCode() ==null){
+            throw new AppException(EnumCode.STUDENT_CODE_NOT_NULL);
         }
-        if (request.getEmail() != null && !request.getEmail().equals(student.getEmail())
-                && studentRepository.existsByEmail(request.getEmail())) {
-            throw new AppException(EnumCode.STUDENT_EMAIL_EXISTS);
+        if (!student.getCode().equals(request.getCode())) {
+            throw new AppException(EnumCode.STUDENT_CODE_NOT_SAME);
+        }
+        if (request.getEmail() == null) {
+            throw new AppException(EnumCode.STUDENT_EMAIL_NOT_NULL);
         }
 
         student = studentRepository.save(student);

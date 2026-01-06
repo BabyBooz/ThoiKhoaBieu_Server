@@ -22,10 +22,15 @@ public class StudentSemesterClass {
     private Student student;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "semester_class_teacher_id", nullable = false)
-    private ClassEntity semesterClassTeacher;
+    @JoinColumn(name = "semester_class_id", nullable = false)
+    private SemesterClassTeacher semesterClassTeacher;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
 }
 

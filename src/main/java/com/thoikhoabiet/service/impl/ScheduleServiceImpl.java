@@ -28,12 +28,14 @@ public class ScheduleServiceImpl implements ScheduleService {
     private final SemesterRepository semesterRepository;
     private final PeriodTimeRepository periodTimeRepository;
     private final ScheduleMapper scheduleMapper;
+    private final RoomRepository roomRepository;
+    private final SemesterClassTeacherRepository semesterClassTeacherRepository;
 
     @Override
     public ScheduleResponse create(ScheduleRequest request) {
         validateScheduleRequest(request);
 
-        ClassEntity classEntity = classRepository.findById(request.getClassId())
+        SemesterClassTeacher semesterClassTeacher = semesterClassTeacherRepository.findById(request.getSemesterClassTeacherId())
                 .orElseThrow(() -> new AppException(EnumCode.CLASS_NOT_FOUND));
 
         Subject subject = subjectRepository.findById(request.getSubjectId())
@@ -48,19 +50,26 @@ public class ScheduleServiceImpl implements ScheduleService {
         PeriodTime periodTime = periodTimeRepository.findById(request.getPeriodTimeId())
                 .orElseThrow(() -> new AppException(EnumCode.PERIOD_TIME_NOT_FOUND));
 
+        Room room = roomRepository.findById(request.getSemesterClassTeacherId())
+                .orElseThrow(() -> new AppException(EnumCode.ROOM_NOT_FOUND));
         // Check for class schedule conflict
-        if (scheduleRepository.existsByClassEntityIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
-                request.getClassId(), request.getDayOfWeek(), request.getPeriodTimeId(), request.getSemesterId())) {
-            throw new AppException(EnumCode.SCHEDULE_SLOT_CONFLICT);
-        }
+//        if (scheduleRepository.existsByClassEntityIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
+//                request.getSemesterClassTeacherId(), request.getDayOfWeek(), request.getPeriodTimeId(), request.getSemesterId())) {
+//            throw new AppException(EnumCode.SCHEDULE_SLOT_CONFLICT);
+//        }
 
         // Check for teacher schedule conflict
         if (scheduleRepository.existsByTeacherIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
                 request.getTeacherId(), request.getDayOfWeek(), request.getPeriodTimeId(), request.getSemesterId())) {
             throw new AppException(EnumCode.SCHEDULE_TEACHER_CONFLICT);
         }
-
-        Schedule schedule = scheduleMapper.toEntity(request, classEntity, subject, teacher, semester, periodTime);
+        Schedule schedule = scheduleMapper.simpleToEntity(request);
+        schedule.setSemesterClassTeacher(semesterClassTeacher);
+        schedule.setSubject(subject);
+        schedule.setTeacher(teacher);
+        schedule.setSemester(semester);
+        schedule.setPeriodTime(periodTime);
+        schedule.setRoom(room);
         schedule = scheduleRepository.save(schedule);
         return scheduleMapper.toResponse(schedule);
     }
@@ -72,7 +81,7 @@ public class ScheduleServiceImpl implements ScheduleService {
 
         validateScheduleRequest(request);
 
-        ClassEntity classEntity = classRepository.findById(request.getClassId())
+        SemesterClassTeacher semesterClassTeacher = semesterClassTeacherRepository.findById(request.getSemesterClassTeacherId())
                 .orElseThrow(() -> new AppException(EnumCode.CLASS_NOT_FOUND));
 
         Subject subject = subjectRepository.findById(request.getSubjectId())
@@ -92,10 +101,10 @@ public class ScheduleServiceImpl implements ScheduleService {
             !schedule.getPeriodTime().getId().equals(request.getPeriodTimeId()) ||
             !schedule.getSemester().getId().equals(request.getSemesterId())) {
 
-            if (scheduleRepository.existsByClassEntityIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
-                    request.getClassId(), request.getDayOfWeek(), request.getPeriodTimeId(), request.getSemesterId())) {
-                throw new AppException(EnumCode.SCHEDULE_SLOT_CONFLICT);
-            }
+//            if (scheduleRepository.existsByClassEntityIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
+//                    request.getSemesterClassTeacherId(), request.getDayOfWeek(), request.getPeriodTimeId(), request.getSemesterId())) {
+//                throw new AppException(EnumCode.SCHEDULE_SLOT_CONFLICT);
+//            }
         }
 
         // Check for teacher schedule conflict (excluding current schedule)
@@ -109,9 +118,13 @@ public class ScheduleServiceImpl implements ScheduleService {
                 throw new AppException(EnumCode.SCHEDULE_TEACHER_CONFLICT);
             }
         }
-
-        scheduleMapper.updateEntity(schedule, request, classEntity, subject, teacher, semester, periodTime);
-        schedule = scheduleRepository.save(schedule);
+        Schedule scheduleDto = scheduleMapper.simpleToEntity(request);
+        scheduleDto.setSemesterClassTeacher(semesterClassTeacher);
+        scheduleDto.setSubject(subject);
+        scheduleDto.setTeacher(teacher);
+        scheduleDto.setSemester(semester);
+        scheduleDto.setPeriodTime(periodTime);
+        schedule = scheduleRepository.save(scheduleDto);
         return scheduleMapper.toResponse(schedule);
     }
 
@@ -139,13 +152,6 @@ public class ScheduleServiceImpl implements ScheduleService {
                 .collect(Collectors.toList());
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<ScheduleResponse> getByClassId(Integer classId) {
-        return scheduleRepository.findByClassEntityId(classId).stream()
-                .map(scheduleMapper::toResponse)
-                .collect(Collectors.toList());
-    }
 
     @Override
     @Transactional(readOnly = true)
@@ -159,14 +165,6 @@ public class ScheduleServiceImpl implements ScheduleService {
     @Transactional(readOnly = true)
     public List<ScheduleResponse> getBySemesterId(Integer semesterId) {
         return scheduleRepository.findBySemesterId(semesterId).stream()
-                .map(scheduleMapper::toResponse)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<ScheduleResponse> getByClassIdAndSemesterId(Integer classId, Integer semesterId) {
-        return scheduleRepository.findByClassEntityIdAndSemesterId(classId, semesterId).stream()
                 .map(scheduleMapper::toResponse)
                 .collect(Collectors.toList());
     }

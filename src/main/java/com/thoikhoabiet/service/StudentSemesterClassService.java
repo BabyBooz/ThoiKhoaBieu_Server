@@ -11,8 +11,5 @@ public interface StudentSemesterClassService {
     StudentSemesterClassResponse getById(Integer id);
     List<StudentSemesterClassResponse> getAll();
     List<StudentSemesterClassResponse> getByStudentId(Integer studentId);
-    List<StudentSemesterClassResponse> getByClassId(Integer classId);
-    List<StudentSemesterClassResponse> getBySemesterId(Integer semesterId);
-    List<StudentSemesterClassResponse> getByClassIdAndSemesterId(Integer classId, Integer semesterId);
 }
 

@@ -9,8 +9,6 @@ import lombok.*;
 @Data
 public class ScheduleResponse {
     private Integer id;
-    private Integer classId;
-    private String className;
     private Integer subjectId;
     private String subjectName;
     private String subjectCode;
@@ -21,7 +19,7 @@ public class ScheduleResponse {
     private String semesterName;
     private Byte dayOfWeek;
     private Integer periodTimeId;
-    private Integer room;
+    private Integer roomId;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

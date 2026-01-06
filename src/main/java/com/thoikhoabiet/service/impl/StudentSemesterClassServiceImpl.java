@@ -2,9 +2,11 @@ package com.thoikhoabiet.service.impl;
 
 import com.thoikhoabiet.domain.ClassEntity;
 import com.thoikhoabiet.domain.Semester;
+import com.thoikhoabiet.domain.SemesterClassTeacher;
 import com.thoikhoabiet.domain.Student;
 import com.thoikhoabiet.domain.StudentSemesterClass;
 import com.thoikhoabiet.repository.ClassRepository;
+import com.thoikhoabiet.repository.SemesterClassTeacherRepository;
 import com.thoikhoabiet.repository.SemesterRepository;
 import com.thoikhoabiet.repository.StudentRepository;
 import com.thoikhoabiet.repository.StudentSemesterClassRepository;
@@ -30,6 +32,7 @@ public class StudentSemesterClassServiceImpl implements StudentSemesterClassServ
     private final StudentRepository studentRepository;
     private final ClassRepository classRepository;
     private final SemesterRepository semesterRepository;
+    private final SemesterClassTeacherRepository semesterClassTeacherRepository;
     private final StudentSemesterClassMapper studentSemesterClassMapper;
 
     @Override
@@ -38,7 +41,15 @@ public class StudentSemesterClassServiceImpl implements StudentSemesterClassServ
         if (studentSemesterClassRepository.existsByStudentIdAndSemesterClassTeacherId(request.getStudentId(), request.getSemesterClassTeacherId())) {
             throw new AppException(EnumCode.STUDENT_SEMESTER_CLASS_EXISTS);
         }
+        Student student = studentRepository.findById(request.getStudentId())
+                .orElseThrow(() -> new AppException(EnumCode.STUDENT_NOT_FOUND));
+        SemesterClassTeacher semesterClassTeacher = semesterClassTeacherRepository.findById(request.getSemesterClassTeacherId())
+                .orElseThrow(() -> new AppException(EnumCode.SEMESTER_CLASS_TEACHER_NOT_FOUND));
+
         StudentSemesterClass studentSemesterClass = studentSemesterClassMapper.toEntity(request);
+        studentSemesterClass.setStudent(student);
+        studentSemesterClass.setSemesterClassTeacher(semesterClassTeacher);
+
         studentSemesterClass = studentSemesterClassRepository.save(studentSemesterClass);
         return studentSemesterClassMapper.toResponse(studentSemesterClass);
     }
@@ -75,28 +86,5 @@ public class StudentSemesterClassServiceImpl implements StudentSemesterClassServ
                 .collect(Collectors.toList());
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public List<StudentSemesterClassResponse> getByClassId(Integer classId) {
-        return studentSemesterClassRepository.findByClassEntityId(classId).stream()
-                .map(studentSemesterClassMapper::toResponse)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<StudentSemesterClassResponse> getBySemesterId(Integer semesterId) {
-        return studentSemesterClassRepository.findBySemesterId(semesterId).stream()
-                .map(studentSemesterClassMapper::toResponse)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public List<StudentSemesterClassResponse> getByClassIdAndSemesterId(Integer classId, Integer semesterId) {
-        return studentSemesterClassRepository.findByClassEntityIdAndSemesterId(classId, semesterId).stream()
-                .map(studentSemesterClassMapper::toResponse)
-                .collect(Collectors.toList());
-    }
 }
 

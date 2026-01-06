@@ -1,6 +1,7 @@
 package com.thoikhoabiet.service.dto.request;
 
 import com.thoikhoabiet.domain.Gender;
+import java.time.LocalDateTime;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -18,5 +19,7 @@ public class StudentRequest {
     private String email;
     private String address;
     private String phone;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }
 

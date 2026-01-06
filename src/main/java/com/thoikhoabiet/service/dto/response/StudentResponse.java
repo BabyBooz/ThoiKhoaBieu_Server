@@ -1,6 +1,8 @@
 package com.thoikhoabiet.service.dto.response;
 
 import com.thoikhoabiet.domain.Gender;
+import com.thoikhoabiet.domain.StudentSemesterClass;
+import java.util.List;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -19,7 +21,6 @@ public class StudentResponse {
     private String email;
     private String address;
     private String phone;
-    private String className;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 }

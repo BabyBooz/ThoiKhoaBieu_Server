@@ -42,6 +42,8 @@ public class TeacherSubjectServiceImpl implements TeacherSubjectService {
         }
 
         TeacherSubject teacherSubject = teacherSubjectMapper.toEntity(request);
+        teacherSubject.setTeacher(teacher);
+        teacherSubject.setSubject(subject);
         teacherSubject = teacherSubjectRepository.save(teacherSubject);
         return teacherSubjectMapper.toResponse(teacherSubject);
     }

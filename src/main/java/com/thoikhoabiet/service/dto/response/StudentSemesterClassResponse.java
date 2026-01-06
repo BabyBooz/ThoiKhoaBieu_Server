@@ -11,9 +11,6 @@ public class StudentSemesterClassResponse {
     private Integer studentId;
     private String studentCode;
     private String studentName;
-    private Integer classId;
-    private String className;
-    private Integer semesterId;
-    private String semesterName;
+    private Integer semesterClassTeacherId;
 }
 

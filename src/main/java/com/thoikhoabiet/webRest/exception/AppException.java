@@ -1,8 +1,11 @@
 package com.thoikhoabiet.webRest.exception;
 
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class AppException extends RuntimeException {
   private EnumCode errorCode;
 

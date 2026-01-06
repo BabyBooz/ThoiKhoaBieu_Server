@@ -19,7 +19,7 @@ public class Schedule {
     private Integer id;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id", nullable = false)
+    @JoinColumn(name = "semester_class_teacher_id", nullable = false)
     private SemesterClassTeacher semesterClassTeacher;
 
     @ManyToOne(fetch = FetchType.LAZY)

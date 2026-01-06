@@ -57,8 +57,10 @@ public enum EnumCode {
   // Student
   STUDENT_NOT_FOUND(2601, "Student not found", HttpStatus.NOT_FOUND),
   STUDENT_CODE_EXISTS(2602, "Student code already exists", HttpStatus.CONFLICT),
-  STUDENT_EMAIL_EXISTS(2603, "Student email already exists", HttpStatus.CONFLICT),
-
+  STUDENT_CODE_NOT_SAME(2603, "Can not update code student", HttpStatus.NOT_FOUND),
+  STUDENT_EMAIL_EXISTS(2604, "Student email already exists", HttpStatus.CONFLICT),
+  STUDENT_CODE_NOT_NULL(2605, "Student code must not be null", HttpStatus.BAD_REQUEST),
+  STUDENT_EMAIL_NOT_NULL(2606, "Student email not null", HttpStatus.CONFLICT),
   // StudentClass
   STUDENT_CLASS_NOT_FOUND(2701, "Student-Class assignment not found", HttpStatus.NOT_FOUND),
   STUDENT_CLASS_EXISTS(2702, "Student already assigned to this class", HttpStatus.CONFLICT),
@@ -82,8 +84,14 @@ public enum EnumCode {
   // StudentSemesterClass
   STUDENT_SEMESTER_CLASS_NOT_FOUND(3101, "Student semester class not found", HttpStatus.NOT_FOUND),
   STUDENT_SEMESTER_CLASS_EXISTS(3102, "Student already assigned to a class in this semester", HttpStatus.CONFLICT),
-  ;
 
+
+  // Semester Class Teacher
+  SEMESTER_CLASS_TEACHER_NOT_FOUND(3101, "Semester class teacher not found", HttpStatus.NOT_FOUND),
+
+  // Room
+  ROOM_NOT_FOUND(3201, "Room not found", HttpStatus.NOT_FOUND),
+  ROOM_EXISTS(3202, "Room code already exists", HttpStatus.CONFLICT);
 
   private int code;
   private String message;

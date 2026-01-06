@@ -16,7 +16,7 @@ public class ScheduleRequest {
     private Integer semesterId;
     private Integer teacherId;
     private Integer subjectId;
-    private Integer classId;
+    private Integer semesterClassTeacherId;
 }
 
 

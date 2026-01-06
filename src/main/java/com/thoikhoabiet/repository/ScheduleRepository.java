@@ -13,19 +13,14 @@ import java.util.Optional;
 @Repository
 public interface ScheduleRepository extends JpaRepository<Schedule, Integer> {
 
-    List<Schedule> findByClassEntityId(Integer classId);
 
     List<Schedule> findByTeacherId(Integer teacherId);
 
     List<Schedule> findBySemesterId(Integer semesterId);
 
-    List<Schedule> findByClassEntityIdAndSemesterId(Integer classId, Integer semesterId);
 
     List<Schedule> findByTeacherIdAndSemesterId(Integer teacherId, Integer semesterId);
 
-
-    boolean existsByClassEntityIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
-            Integer classId, Byte dayOfWeek, Integer periodTimeId, Integer semesterId);
 
     boolean existsByTeacherIdAndDayOfWeekAndPeriodTimeIdAndSemesterId(
             Integer teacherId, Byte dayOfWeek, Integer periodTimeId, Integer semesterId);

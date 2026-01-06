@@ -67,36 +67,5 @@ public class StudentSemesterClassController {
                 .result(responses)
                 .build());
     }
-
-    @GetMapping("/class/{classId}")
-    public ResponseEntity<ApiResponse<List<StudentSemesterClassResponse>>> getByClassId(@PathVariable Integer classId) {
-        List<StudentSemesterClassResponse> responses = studentSemesterClassService.getByClassId(classId);
-        return ResponseEntity.ok(ApiResponse.<List<StudentSemesterClassResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(responses)
-                .build());
-    }
-
-    @GetMapping("/semester/{semesterId}")
-    public ResponseEntity<ApiResponse<List<StudentSemesterClassResponse>>> getBySemesterId(@PathVariable Integer semesterId) {
-        List<StudentSemesterClassResponse> responses = studentSemesterClassService.getBySemesterId(semesterId);
-        return ResponseEntity.ok(ApiResponse.<List<StudentSemesterClassResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(responses)
-                .build());
-    }
-
-    @GetMapping("/class/{classId}/semester/{semesterId}")
-    public ResponseEntity<ApiResponse<List<StudentSemesterClassResponse>>> getByClassIdAndSemesterId(
-            @PathVariable Integer classId, @PathVariable Integer semesterId) {
-        List<StudentSemesterClassResponse> responses = studentSemesterClassService.getByClassIdAndSemesterId(classId, semesterId);
-        return ResponseEntity.ok(ApiResponse.<List<StudentSemesterClassResponse>>builder()
-                .code(1000)
-                .message("Success")
-                .result(responses)
-                .build());
-    }
 }
 

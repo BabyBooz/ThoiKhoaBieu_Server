@@ -11,7 +11,5 @@ public class ClassRequest {
     private String name;
     private String code;
     private Byte gradeLevelId;
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
 }
 

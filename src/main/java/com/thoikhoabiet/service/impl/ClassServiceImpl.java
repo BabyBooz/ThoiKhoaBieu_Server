@@ -37,6 +37,7 @@ public class ClassServiceImpl implements ClassService {
             throw new AppException(EnumCode.CLASS_EXISTS);
         }
         ClassEntity classEntity = classMapper.toEntity(request);
+        classEntity.setGradeLevel(gradeLevel);
         ClassEntity res = classRepository.save(classEntity);
         return classMapper.toResponse(res);
     }

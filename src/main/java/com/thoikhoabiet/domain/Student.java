@@ -1,6 +1,7 @@
 package com.thoikhoabiet.domain;
 
 import jakarta.persistence.*;
+import java.util.List;
 import lombok.*;
 
 import java.time.LocalDate;
